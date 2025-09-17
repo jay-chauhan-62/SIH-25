@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Attendance System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #004aad;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    table {
+      width: 80%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #0073e6;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px auto;
+      display: block;
+      background: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #005bb5;
+    }
+    #result {
+      width: 80%;
+      margin: 20px auto;
+      font-size: 18px;
+      text-align: center;
+      padding: 15px;
+      background: #e6f3ff;
+      border-radius: 8px;
+    }
+  </style>
+
+  
+</head>
+<body>
+  <header>📖 Online Attendance System</header>
+
+  <table>
+    <tr>
+      <th>Roll No</th>
+      <th>Student Name</th>
+      <th>Present</th>
+      <th>Absent</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Jay Chauhan</td>
+      <td><input type="radio" name="s1" value="Present"></td>
+      <td><input type="radio" name="s1" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Rahul Patel</td>
+      <td><input type="radio" name="s2" value="Present"></td>
+      <td><input type="radio" name="s2" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Neha Shah</td>
+      <td><input type="radio" name="s3" value="Present"></td>
+      <td><input type="radio" name="s3" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Amit Kumar</td>
+      <td><input type="radio" name="s4" value="Present"></td>
+      <td><input type="radio" name="s4" value="Absent"></td>
+    </tr>
+  </table>
+
+  <button onclick="submitAttendance()">Submit Attendance</button>
+
+  <div id="result"></div>
+
+---
+
+👉 Shu hu tamara mate aa website nu advanced version (login + database save + Excel export) banavi dau ke demo j enough che?
+
+  <script>
+    function submitAttendance() {
+      let students = ["s1","s2","s3","s4"];
+      let present = 0, absent = 0;
+      let report = "<b>Attendance Report:</b><br><br>";
+
+      students.forEach((s, index) => {
+        let radios = document.getElementsByName(s);
+        let marked = false;
+        radios.forEach(r => {
+          if(r.checked){
+            report += "Student " + (index+1) + " - " + r.value + "<br>";
+            if(r.value === "Present") present++;
+            else absent++;
+            marked = true;
+          }
+        });
+        if(!marked){
+          report += "Student " + (index+1) + " - Not Marked<br>";
+        }
+      });
+
+      report += "<br><b>Total Present:</b> " + present + "<br>";
+      report += "<b>Total Absent:</b> " + absent + "<br>";
+
+      document.getElementById("result").innerHTML = report;
+    }
+  </script>
+</body>
+</html>
